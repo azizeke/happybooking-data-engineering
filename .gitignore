@@ -1,0 +1,17 @@
+# Büyük veri dosyaları
+data/hotel_raw_batch.csv
+data/hotel_raw_stream.csv
+data/booking_dirty.csv
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# DBT
+dbt_project/logs/
+dbt_project/happybooking/target/
+
+# Ortam dosyaları
+.env
+*.env

@@ -1,0 +1,38 @@
+version: 2
+
+sources:
+  - name: bronze
+    schema: dbo
+    tables:
+      - name: silver_hotel_bookings
+        description: "Temizlenmis otel rezervasyon verisi"
+      - name: weather_data
+        description: "Hava durumu API verisi"
+      - name: currency_data
+        description: "Para birimi API verisi"
+
+models:
+  - name: fact_bookings
+    description: "Rezervasyon olgu tablosu"
+    columns:
+      - name: booking_id
+        tests:
+          - unique
+          - not_null
+      - name: total_price
+        tests:
+          - not_null
+
+  - name: dim_city
+    description: "Sehir boyut tablosu"
+    columns:
+      - name: city
+        tests:
+          - not_null
+
+  - name: kpi_revenue
+    description: "Gelir KPI tablosu"
+    columns:
+      - name: booking_date
+        tests:
+          - not_null
