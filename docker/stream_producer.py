@@ -3,6 +3,7 @@
 # hotel_raw_stream.csv → Fabric Eventstream
 # ================================================
 
+import os
 import pandas as pd
 import json
 import time
@@ -10,7 +11,7 @@ from datetime import datetime
 from azure.eventhub import EventHubProducerClient, EventData
 
 # ⚠️ Buraya kendi connection string'ini yapıştır
-CONNECTION_STRING = "Endpoint=sb://esehamgejb0kif621ldb4g.servicebus.windows.net/;SharedAccessKeyName=key_0b735b27-188e-4d2a-8bbc-504eab78f86f;SharedAccessKey=4aFO3qGwtsJOqcivZ2SiBXZ4gutkd5KXw+AEhNzqurw=;EntityPath=esehamgejb0kif621ldb4g_eh"
+CONNECTION_STRING =  os.environ.get("EVENT_HUB_CONNECTION_STRING", "")
 EVENTHUB_NAME = "esehamgejb0kif621ldb4g_eh"
 
 # CSV dosyasını oku
