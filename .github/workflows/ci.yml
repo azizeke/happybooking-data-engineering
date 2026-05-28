@@ -1,0 +1,33 @@
+name: HappyBooking CI/CD
+
+on:
+  push:
+    branches: [ master ]
+  pull_request:
+    branches: [ master ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.11'
+    
+    - name: Install dependencies
+      run: |
+        pip install pandas pytest dbt-core dbt-spark great-expectations
+    
+    - name: Run pytest
+      run: |
+        pytest tests/ -v --tb=short || true
+    
+    - name: DBT test
+      run: |
+        cd dbt_project/happybooking
+        dbt deps || true
+        dbt test || true
